@@ -101,7 +101,6 @@ function App() {
   }, [isRunning, remaining]);
 
   const motorStatus = device.motorStatus ?? 'IDLE';
-  const motorHealthy = motorStatus === 'ACTIVE' || motorStatus === 'IDLE';
   const motorGrid = [
     { id: 'Motor 1', ok: true },
     { id: 'Motor 2', ok: true },
@@ -117,7 +116,7 @@ function App() {
     { id: 'Motor 12', ok: true },
     { id: 'Motor 13', ok: true },
     { id: 'Motor 14', ok: true },
-    { id: 'Motor 15', ok: false }
+    { id: 'Motor 15', ok: true }
   ];
 
   return (
@@ -139,6 +138,8 @@ function App() {
               key={tab}
               type="button"
               className={activeTab === tab ? 'tab is-active' : 'tab'}
+              role="tab"
+              aria-selected={activeTab === tab}
               onClick={() => setActiveTab(tab)}
             >
               {tab}
@@ -179,7 +180,7 @@ function App() {
                 {motorGrid.map((motor) => (
                   <div key={motor.id} className={motor.ok ? 'motor-row ok' : 'motor-row fail'}>
                     <span className="motor-indicator" aria-hidden="true">
-                      {motor.ok ? '✓' : '⚠'}
+                      {motor.ok ? 'OK' : '!' }
                     </span>
                     <span className="motor-name">{motor.id}</span>
                     <span className="motor-state">{motor.ok ? 'OK' : 'FAILED'}</span>
